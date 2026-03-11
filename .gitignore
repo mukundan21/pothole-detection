@@ -1,0 +1,17 @@
+project_files/yolov4_tiny.weights
+project_files/*.weights
+*.avi
+*.mp4
+*.mov
+saved_potholes/
+static/uploads/
+complaints.db
+__pycache__/
+*.pyc
+.DS_Store
+result.avi
+output.avi
+test1.mp4
+project_files/*.weights
+pothole_coordinates/
+training_files/

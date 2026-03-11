@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — RoadWatch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink:    #0d0d0d;
+      --paper:  #f5f2eb;
+      --accent: #e85d04;
+      --gold:   #f48c06;
+      --green:  #2a9d5c;
+      --border: #d8d3c8;
+      --mid:    #6b6b6b;
+      --card:   #ffffff;
+      --sidebar-w: 220px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--ink);
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+    .brand span { color: var(--accent); }
+    .brand small {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #555;
+      margin-top: 0.2rem;
+    }
+    .nav-links { display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-link {
+      text-decoration: none;
+      color: #888;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.6rem 0.8rem;
+      border-radius: 2px;
+      transition: all 0.15s;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; background: rgba(255,255,255,0.08); }
+    .nav-link.active { color: var(--accent); }
+
+    .filter-section p {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 0.6rem;
+    }
+    .filter-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      padding: 0.5rem 0.8rem;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      color: #888;
+      transition: all 0.15s;
+      margin-bottom: 0.2rem;
+    }
+    .filter-btn:hover, .filter-btn.active { color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* ── MAIN ── */
+    .main { flex: 1; padding: 2rem 2.5rem; overflow: auto; }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .page-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .page-header .date-tag {
+      font-size: 0.8rem;
+      color: var(--mid);
+      font-weight: 500;
+    }
+
+    /* ── STAT CARDS ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.4rem 1.6rem;
+    }
+    .stat-card .sk {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 0.5rem;
+    }
+    .stat-card .sv {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .stat-card.total   .sv { color: var(--ink); }
+    .stat-card.pending .sv { color: var(--gold); }
+    .stat-card.resolved .sv { color: var(--green); }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .table-head {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .table-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .count-badge {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.2rem 0.6rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--mid);
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    thead tr {
+      border-bottom: 1px solid var(--border);
+      background: #fafaf8;
+    }
+    th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    td {
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #f0ece3;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafaf8; }
+
+    .thumb {
+      width: 52px; height: 40px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+    .no-img {
+      width: 52px; height: 40px;
+      background: #f0ece3;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      border: 1px solid var(--border);
+    }
+
+    .sev-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .sev-Small  { background: #eef9f3; color: #2a9d5c; }
+    .sev-Medium { background: #fffbec; color: #e3a008; }
+    .sev-Large  { background: #fff2ec; color: var(--accent); }
+
+    .status-form { display: inline; }
+    .status-select {
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      padding: 0.3rem 0.5rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+    }
+    .status-select.Pending  { color: #e3a008; border-color: #e3a008; }
+    .status-select.Resolved { color: #2a9d5c; border-color: #2a9d5c; }
+
+    .id-chip {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--mid);
+    }
+    .empty-state .ei { font-size: 3rem; margin-bottom: 1rem; }
+    .empty-state p { font-size: 0.9rem; }
+
+    .report-link {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border-radius: 2px;
+    }
+    .report-link:hover { background: #c94f02; color: #fff; }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .main { padding: 1.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div>
+    <div class="brand">Road<span>Watch</span> <small>Admin Panel</small></div>
+  </div>
+  <nav class="nav-links">
+    <a href="/" class="nav-link">← Submit Report</a>
+    <a href="/admin" class="nav-link active">📋 Complaints</a>
+    <a href="/api/complaints" class="nav-link" target="_blank">🔌 REST API</a>
+  </nav>
+  <div class="filter-section">
+    <p>Filter by Status</p>
+    <a href="/admin?status=all" class="filter-btn {% if status_filter == 'all' %}active{% endif %}">All ({{ total }})</a>
+    <a href="/admin?status=Pending" class="filter-btn {% if status_filter == 'Pending' %}active{% endif %}">Pending ({{ pending }})</a>
+    <a href="/admin?status=Resolved" class="filter-btn {% if status_filter == 'Resolved' %}active{% endif %}">Resolved ({{ resolved }})</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="page-header">
+    <h1>Complaints Dashboard</h1>
+    <a href="/" class="report-link">+ New Report</a>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card total">
+      <div class="sk">Total Complaints</div>
+      <div class="sv">{{ total }}</div>
+    </div>
+    <div class="stat-card pending">
+      <div class="sk">Pending Review</div>
+      <div class="sv">{{ pending }}</div>
+    </div>
+    <div class="stat-card resolved">
+      <div class="sk">Resolved</div>
+      <div class="sv">{{ resolved }}</div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <div class="table-head">
+      <h2>All Complaints</h2>
+      <span class="count-badge">{{ complaints|length }} shown</span>
+    </div>
+
+    {% if complaints %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Photo</th>
+          <th>Reporter</th>
+          <th>Location</th>
+          <th>Severity</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in complaints %}
+        <tr>
+          <td><span class="id-chip">PCH-{{ '%05d' % c.id }}</span></td>
+          <td>
+            {% if c.image_path %}
+              <img class="thumb" src="/static/{{ c.image_path }}" alt="Pothole"/>
+            {% else %}
+              <div class="no-img">🕳</div>
+            {% endif %}
+          </td>
+          <td>
+            <strong style="font-size:0.88rem">{{ c.name }}</strong><br/>
+            <span style="color:var(--mid);font-size:0.78rem">{{ c.phone }}</span>
+          </td>
+          <td style="max-width:160px; font-size:0.83rem">
+            {{ c.location }}<br/>
+            {% if c.latitude %}
+            <span style="color:var(--mid);font-size:0.72rem">{{ '%.4f'|format(c.latitude) }}, {{ '%.4f'|format(c.longitude) }}</span>
+            {% endif %}
+          </td>
+          <td><span class="sev-badge sev-{{ c.severity }}">{{ c.severity }}</span></td>
+          <td>
+            <form class="status-form" action="/admin/update/{{ c.id }}" method="POST">
+              <select name="status" class="status-select {{ c.status }}"
+                      onchange="this.form.submit()">
+                <option value="Pending"  {% if c.status=='Pending'  %}selected{% endif %}>Pending</option>
+                <option value="Resolved" {% if c.status=='Resolved' %}selected{% endif %}>Resolved</option>
+              </select>
+            </form>
+          </td>
+          <td style="font-size:0.8rem; color:var(--mid)">
+            {{ c.date_submitted.strftime('%d %b %Y') }}<br/>
+            {{ c.date_submitted.strftime('%I:%M %p') }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <div class="ei">🕳️</div>
+      <p>No complaints found for this filter.</p>
+    </div>
+    {% endif %}
+  </div>
+</main>
+</body>
+</html>

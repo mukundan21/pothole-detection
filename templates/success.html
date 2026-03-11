@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complaint Submitted — RoadWatch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink:    #0d0d0d;
+      --paper:  #f5f2eb;
+      --accent: #e85d04;
+      --green:  #2a9d5c;
+      --border: #d8d3c8;
+      --mid:    #6b6b6b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .site-nav {
+      background: var(--ink);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #fff;
+    }
+    .brand span { color: var(--accent); }
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--green);
+      border-radius: 0 0 4px 4px;
+      max-width: 520px;
+      width: 100%;
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    .check-circle {
+      width: 72px; height: 72px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2rem;
+      animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes pop {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .sub {
+      color: var(--mid);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .id-box {
+      background: var(--paper);
+      border: 1.5px dashed var(--border);
+      border-radius: 4px;
+      padding: 1.2rem 2rem;
+      margin-bottom: 2rem;
+    }
+    .id-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 0.4rem;
+    }
+    .id-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+    .meta-item { }
+    .meta-item .mk {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .meta-item .mv {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+    .sev-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .sev-Small  { background: #eef9f3; color: #2a9d5c; }
+    .sev-Medium { background: #fffbec; color: #e3a008; }
+    .sev-Large  { background: #fff2ec; color: var(--accent); }
+    .status-badge {
+      background: #fffbec;
+      color: #e3a008;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .btn-row { display: flex; gap: 0.75rem; }
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      padding: 0.75rem;
+      text-decoration: none;
+      text-align: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #c94f02; color: #fff; }
+    .btn-secondary { background: #fff; color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--ink); }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="brand">Road<span>Watch</span></div>
+</nav>
+<div class="main">
+  <div class="card">
+    <div class="check-circle">✓</div>
+    <h1>Complaint Submitted!</h1>
+    <p class="sub">Thank you for reporting this pothole. Our team will review it and schedule repairs shortly.</p>
+
+    <div class="id-box">
+      <div class="id-label">Your Complaint ID</div>
+      <div class="id-value">{{ complaint_id }}</div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="mk">Name</div>
+        <div class="mv">{{ complaint.name }}</div>
+      </div>
+      <div class="meta-item">
+        <div class="mk">Contact</div>
+        <div class="mv">{{ complaint.phone }}</div>
+      </div>
+      <div class="meta-item">
+        <div class="mk">Location</div>
+        <div class="mv">{{ complaint.location }}</div>
+      </div>
+      <div class="meta-item">
+        <div class="mk">Severity</div>
+        <div class="mv">
+          <span class="sev-badge sev-{{ complaint.severity }}">{{ complaint.severity }}</span>
+        </div>
+      </div>
+      <div class="meta-item">
+        <div class="mk">Status</div>
+        <div class="mv"><span class="status-badge">Pending</span></div>
+      </div>
+      <div class="meta-item">
+        <div class="mk">Submitted</div>
+        <div class="mv">{{ complaint.date_submitted.strftime('%d %b %Y, %I:%M %p') }}</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a href="/" class="btn-secondary">← New Report</a>
+      <a href="/admin" class="btn-primary">View Dashboard →</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
